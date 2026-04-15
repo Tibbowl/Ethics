@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripple of Choices</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Ripple of Choices</a>
+            <div class="nav-links">
+                <a href="mental-health.html">Mental Health</a>
+                <a href="smoking.html">Smoking Effects</a>
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode"></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero container animate-on-scroll">
+        <h1>Small decisions can change<br>your entire life.</h1>
+        <p class="tagline">Every action causes a ripple. What kind of waves are you making today?</p>
+        <div style="display: flex; gap: 20px; justify-content: center;">
+            <a href="#simulator" class="btn btn-primary">Try the Simulator</a>
+        </div>
+    </header>
+
+    <!-- Navigation Cards -->
+    <section class="cards-section container animate-on-scroll">
+        <h2 class="text-center">Choose a Path to Explore</h2>
+        <div class="cards-grid">
+
+            <div class="card mental">
+                <div style="font-size: 3rem; margin-bottom: 20px;">🧠</div>
+                <h3>Mental Health Awareness</h3>
+                <p>Understand the invisible struggles. Learn about stress, anxiety, depression, and how to find balance.
+                </p>
+                <a href="mental-health.html" class="btn btn-mental" style="margin-top: auto;">Explore Mental Health</a>
+            </div>
+
+            <div class="card smoking">
+                <div style="font-size: 3rem; margin-bottom: 20px;">🚭</div>
+                <h3>The Effects of Smoking</h3>
+                <p>See the real timeline of what happens to your body and life when you pick up a cigarette.</p>
+                <a href="smoking.html" class="btn btn-smoking" style="margin-top: auto;">See the Effects</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Decision Simulator Section -->
+    <section id="simulator" class="container animate-on-scroll">
+        <div class="simulator-section">
+            <h2>The Decision Game</h2>
+            <p style="margin-bottom: 40px;">Life is built on small moments. Play through these scenarios and see how
+                your choices shape the future.</p>
+            <div id="game-container">
+                <!-- Javascript will inject the scenarios and buttons here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!--         SMOKING COST CALCULATOR — FULL SUITE           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section id="smoking-calculator" class="calc-wrapper animate-on-scroll">
+        <div class="container">
+            <div class="calc-header">
+                <span class="calc-eyebrow">The True Cost</span>
+                <h2 class="calc-title">How much is smoking<br><em>really</em> costing you?</h2>
+                <p class="calc-subtitle">Enter your habit. Watch the numbers burn.</p>
+            </div>
+
+            <!-- INPUT PANEL -->
+            <div class="calc-inputs-card">
+                <div class="input-group">
+                    <label for="cigs-per-day">
+                        <span class="input-icon">🚬</span>
+                        Cigarettes per day
+                    </label>
+                    <div class="input-row">
+                        <input type="range" id="cigs-slider" min="1" max="60" value="10" class="range-slider">
+                        <input type="number" id="cigs-per-day" min="1" max="200" value="10" class="number-input">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cost-per-cig">
+                        <span class="input-icon">₹</span>
+                        Cost per cigarette (₹)
+                    </label>
+                    <div class="input-row">
+                        <input type="range" id="cost-slider" min="5" max="100" value="15" class="range-slider">
+                        <input type="number" id="cost-per-cig" min="1" max="500" value="15" class="number-input">
+                    </div>
+                </div>
+                <button class="calc-btn" id="calculate-btn">Calculate My Cost 🔥</button>
+            </div>
+
+            <!-- RESULTS — hidden until calculated -->
+            <div id="calc-results" class="calc-results hidden">
+
+                <!-- FEATURE 1: MONEY BURN VISUALIZER -->
+                <div class="feature-block burn-block animate-on-scroll">
+                    <div class="feature-label">💸 Money Burn Visualizer</div>
+                    <div class="burn-summary">
+                        <div class="burn-stat">
+                            <span class="burn-amount" id="daily-burn">₹0</span>
+                            <span class="burn-label">burned today</span>
+                        </div>
+                        <div class="burn-stat">
+                            <span class="burn-amount" id="monthly-burn">₹0</span>
+                            <span class="burn-label">this month</span>
+                        </div>
+                        <div class="burn-stat highlight-stat">
+                            <span class="burn-amount" id="yearly-burn">₹0</span>
+                            <span class="burn-label">every year</span>
+                        </div>
+                    </div>
+
+                    <!-- Wallet drain bar -->
+                    <div class="wallet-container">
+                        <div class="wallet-header">
+                            <span>👛 Your Annual Wallet</span>
+                            <span id="wallet-percent-text">0% gone</span>
+                        </div>
+                        <div class="wallet-bar-bg">
+                            <div class="wallet-bar-fill" id="wallet-bar"></div>
+                        </div>
+                        <div class="wallet-note">Based on ₹3,00,000 average annual income</div>
+                    </div>
+
+                    <!-- Coin burn animation -->
+                    <div class="coin-rain" id="coin-rain" aria-hidden="true"></div>
+                </div>
+
+                <!-- FEATURE 2: SOCIAL COMPARISON -->
+                <div class="feature-block compare-block animate-on-scroll">
+                    <div class="feature-label">🌍 Social Comparison</div>
+                    <p class="compare-intro">How does your habit compare to others around the world?</p>
+                    <div class="compare-bars">
+                        <div class="compare-row">
+                            <span class="compare-entity">You</span>
+                            <div class="compare-bar-track">
+                                <div class="compare-bar-fill you-bar" id="you-bar"></div>
+                            </div>
+                            <span class="compare-count" id="you-count">0/yr</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-entity">🌐 World Avg</span>
+                            <div class="compare-bar-track">
+                                <div class="compare-bar-fill world-bar" id="world-bar"></div>
+                            </div>
+                            <span class="compare-count">~1,100/yr</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-entity">🇮🇳 India Avg</span>
+                            <div class="compare-bar-track">
+                                <div class="compare-bar-fill india-bar" id="india-bar"></div>
+                            </div>
+                            <span class="compare-count">~600/yr</span>
+                        </div>
+                    </div>
+                    <div class="compare-verdict" id="compare-verdict"></div>
+                </div>
+
+                <!-- FEATURE 3: WHAT YOU COULD HAVE INSTEAD -->
+                <div class="feature-block alternatives-block animate-on-scroll">
+                    <div class="feature-label">🎁 What You Could Have Instead</div>
+                    <p class="compare-intro">Every year, your cigarette money could buy:</p>
+                    <div class="alt-cards-grid" id="alt-cards"></div>
+                    <p class="alt-footer">You are choosing cigarettes over your future.</p>
+                </div>
+
+                <!-- FEATURE 4: LIFE PROJECTION -->
+                <div class="feature-block projection-block animate-on-scroll">
+                    <div class="feature-label">⏳ Life Projection</div>
+                    <p class="compare-intro">If nothing changes, here's where your money goes:</p>
+                    <div class="projection-timeline">
+                        <div class="proj-step" id="proj-1">
+                            <div class="proj-year">1 Year</div>
+                            <div class="proj-amount" id="proj-amt-1">₹0</div>
+                            <div class="proj-desc">A trip. A gadget. A skill. Gone.</div>
+                            <div class="proj-bar">
+                                <div class="proj-bar-inner" style="width:33%"></div>
+                            </div>
+                        </div>
+                        <div class="proj-step" id="proj-5">
+                            <div class="proj-year">5 Years</div>
+                            <div class="proj-amount" id="proj-amt-5">₹0</div>
+                            <div class="proj-desc">A car. A semester abroad. A life goal. Burned.</div>
+                            <div class="proj-bar">
+                                <div class="proj-bar-inner" style="width:66%"></div>
+                            </div>
+                        </div>
+                        <div class="proj-step danger-step" id="proj-10">
+                            <div class="proj-year">10 Years</div>
+                            <div class="proj-amount" id="proj-amt-10">₹0</div>
+                            <div class="proj-desc">In 10 years, this becomes a <strong>life-changing amount.</strong>
+                            </div>
+                            <div class="proj-bar">
+                                <div class="proj-bar-inner" style="width:100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /calc-results -->
+        </div>
+    </section>
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+
+    <!-- Connection Section -->
+    <section class="connection-section animate-on-scroll">
+        <div class="container connection-content">
+            <div class="connection-text">
+                <h2>The Hidden Connection</h2>
+                <p>Mental health and physical habits are deeply intertwined. People often turn to substances like
+                    tobacco to self-medicate and cope with underlying stress, anxiety, or depression.</p>
+                <p>While a cigarette might offer a temporary dopamine hit, the ensuing nicotine addiction ultimately
+                    heightens baseline anxiety, creating an exhausting and vicious cycle. Breaking free requires
+                    addressing both the physical habit and the mental root cause.</p>
+            </div>
+            <div class="connection-graphics">
+                <div class="connection-pill pill-mental">Unmanaged Stress</div>
+                <div class="connection-arrow">▼</div>
+                <div class="connection-pill pill-smoking" style="background:var(--text-muted);">Seek Quick Relief</div>
+                <div class="connection-arrow">▼</div>
+                <div class="connection-pill pill-smoking">Nicotine Addiction</div>
+                <div class="connection-arrow">▼</div>
+                <div class="connection-pill pill-mental"
+                    style="background:var(--card-bg); color:var(--text-color); border:2px solid var(--mental-color);">
+                    Worsened Anxiety</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strong Ending / Pledge Section -->
+    <section class="strong-ending container animate-on-scroll">
+        <h2>What will you choose?</h2>
+        <p style="max-width: 600px; margin: 0 auto 40px; font-size: 1.25rem;">
+            Your future is unwritten. You have the power to break the cycle, protect your mind, and guard your body.
+        </p>
+        <button id="pledge-btn" class="btn btn-primary" style="font-size: 1.2rem; padding: 18px 40px;">I Choose a
+            Healthy Life</button>
+        <div id="pledge-msg" class="pledge-msg">Thank you for taking the pledge! Your future self is grateful.</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="margin: 0; font-size: 0.95rem;">&copy; 2024 Ripple of Choices. Built for Ethics and Values.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Floating Chatbot Button -->
+    <a href="https://mentalhealthchatbot-gfkmva9ty6bcnmc6br8tdk.streamlit.app" target="_blank" rel="noopener noreferrer"
+        class="floating-chat-btn" title="Need help? Talk to AI">
+        💬 Chat with AI
+    </a>
+</body>
+
+</html>
